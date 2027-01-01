@@ -7,6 +7,8 @@ import { bodies, draw, drawingFor, icon, play } from './drawings.js';
    clock or the screen, and return a new record instead of changing the old one.
    ========================================================================== */
 
+// Shown in Settings. Raise it by one for each release.
+export const VERSION = 2;
 export const PLANS = programme.plans;
 export const MUSCLES = ['chest', 'shoulders', 'back', 'biceps', 'triceps', 'core', 'quads', 'glutes', 'hamstrings', 'calves'];
 export const KIT = ['Body', '10 kg', '2 × 10 kg', '20 kg'];
@@ -556,7 +558,8 @@ ${proteinBox(day)}${weightRow(day)}</div></div>${tabs('today')}`;
 <div class="sc"><div class="opts"><div class="opt"><span>Protein target</span>${stepper('target:-1', 'Less protein', `<b>${proteinTarget} g</b>`, 'target:1', 'More protein')}</div>
 <div class="opt"><span>Rest after a pair</span>${stepper('rest:-1', 'Less rest', `<b>${clockText(restAfterPair)}</b>`, 'rest:1', 'More rest')}</div></div>
 <h2 class="your">Your kit</h2><div class="chips">${['10 kg kettlebell', '20 kg kettlebell', 'Two 10 kg dumbbells'].map(k => `<span>${k}</span>`).join('')}</div>
-${backupBox(today())}</div></div>${tabs()}`;
+${backupBox(today())}
+<p class="sub version">Version ${VERSION}</p></div></div>${tabs()}`;
     },
 
     done() {

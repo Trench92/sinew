@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .app .sc{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
 .app .sc::-webkit-scrollbar{display:none}
 .app .sc>*{flex-shrink:0}
+.app .version{margin:auto 0 0;padding:12px 0;text-align:center}
 .app .ft{flex:none;padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 4px))}
 .app .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* --h is the drawn height at 776 px tall. Narrow or short screens take up to 90 px off it. */

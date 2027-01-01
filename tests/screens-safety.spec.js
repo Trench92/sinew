@@ -1,5 +1,6 @@
 // Settings, backup, restore and the notices on Today.
 import { test, expect, finished, record } from './helpers.js';
+import * as source from '../app.js';
 
 const full = () => record({
   settings: { proteinTarget: 135, restAfterPair: 75, unit: 'st' },
@@ -30,6 +31,13 @@ const choose = async (app, text, press = () => app.tap('Restore from a file')) =
 };
 const raw = app => app.page.evaluate(() => localStorage.getItem('sinew'));
 const refuseSaves = app => app.page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+
+test('Settings says which version is on the phone', async ({ app }) => {
+  await app.open();
+  await app.tap('Settings');
+  expect(source.VERSION, 'the number in app.js').toBeGreaterThanOrEqual(2);
+  await expect(app.page.locator('.sc > :last-child')).toHaveText(`Version ${source.VERSION}`);
+});
 
 test('settings step within their limits and are used', async ({ app }) => {
   await app.open();
