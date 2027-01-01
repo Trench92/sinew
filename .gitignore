@@ -1,0 +1,10 @@
+BUILD_PLAN.md
+CLAUDE.md
+AGENTS.md
+START_HERE.txt
+reference/
+node_modules/
+test-results/
+playwright-report/
+sinew-backup-*.json
+.DS_Store

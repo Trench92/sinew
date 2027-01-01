@@ -1,0 +1,14 @@
+{
+  "name": "sinew",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium webkit",
+    "stamp": "node tests/stamp.js",
+    "test": "TZ=Europe/London PLAYWRIGHT_BROWSERS_PATH=0 playwright test -c tests/playwright.config.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "axe-core": "4.14.1"
+  }
+}

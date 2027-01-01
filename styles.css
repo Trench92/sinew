@@ -1,0 +1,224 @@
+@font-face{font-family:Mona;src:url(fonts/MonaSans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:block}
+
+/* ---------- colours: light, then dark, following the phone ---------- */
+:root{--b:#fff;--s:#fbeae7;--i:#210a10;--m:#6d4d54;--r:#a8102d;--on:#fff;--v:#1f3fd6;--vs:#e3e8ff;--l:#ecd5d1;--skin:#f3e1dc;--m0:#e4cbc5;--m1:#f0a5a2;--m2:#d6505e;--m3:#980b27;--m2s:#e08088;--iron:#2a1117;--fig:#dcb9b0;--far:#bf978e;--prop:#e9cfcb;--seam:#fbeae7;--move:#1f3fd6;--top:max(34px,calc(env(safe-area-inset-top) + 10px));color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--b:#270c14;--s:#3d1822;--i:#fdeeeb;--m:#d3b0b2;--r:#ff8d95;--on:#2b0610;--v:#a3b4ff;--vs:#2c2b5c;--l:#5a2a35;--skin:#3d1822;--m0:#57303a;--m1:#8f3a49;--m2:#d4525f;--m3:#ffa0a4;--m2s:#d4525f;--iron:#f3d9d5;--fig:#8d5560;--far:#663844;--prop:#5a2a35;--seam:#3d1822;--move:#a3b4ff;color-scheme:dark}}
+@media (max-height:700px){:root{--top:calc(env(safe-area-inset-top) + 12px)}}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;background:var(--b);color:var(--i);font:400 17px/1.55 Mona,"Helvetica Neue",Arial,sans-serif}
+h1,h2,p,ol{margin:0;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* The ring is for a keyboard. Taps move focus too, so that VoiceOver keeps its place. */
+:focus{outline:none}
+.keys :focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mv{display:block;width:100%;height:auto;margin-top:auto}
+
+/* ---------- the app, from the prototype ---------- */
+.app{height:100dvh;overflow:hidden;background:var(--b);color:var(--i);display:flex;flex-direction:column;font-size:16px;line-height:1.35;position:relative;text-align:left}
+.app button{border:0;background:none;padding:0}
+/* A page is a part that scrolls (.sc) with the main button held below it (.ft). */
+.app .pg{flex:1;min-height:0;padding:var(--top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));display:flex;flex-direction:column;overflow:hidden}
+.app .hd{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.app .h{font-size:31px;line-height:1.05;font-weight:800;font-stretch:112%;letter-spacing:-.028em}
+.app .sub{color:var(--m);font-size:15px}
+.app .ic{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;margin-right:-10px}
+.app .ic.b{margin:0 0 0 -12px}
+.app svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app .go{width:100%;min-height:60px;border-radius:30px;background:var(--r);color:var(--on);font-weight:720;font-size:19px;letter-spacing:-.005em}
+.app .go:active,.app .pill:active,.app .st:active{transform:scale(.97)}
+.app .tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 14px max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--l);margin-top:auto}
+.app .tabs button{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:620;color:var(--m)}
+.app .tabs [aria-current]{color:var(--r)}
+.app .body{display:flex;justify-content:center;gap:22px}
+.app .body svg{height:100%;width:auto}
+.mu{transition:fill .5s}
+.pill{min-height:46px;border-radius:23px;background:var(--s)!important;font-weight:660;font-size:16px;color:var(--i)}
+.pill[aria-pressed=true]{background:var(--i)!important;color:var(--b)}
+.app .box{background:var(--s);border-radius:24px;padding:14px 16px 16px}
+.app .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.app .bar{height:10px;border-radius:5px;background:var(--vs);overflow:hidden;margin:10px 0 12px}
+.app .bar i{display:block;height:100%;border-radius:5px;background:var(--v)}
+.app .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.app .box .pill{background:var(--b)!important}
+.app .box .pill[aria-pressed=true]{background:var(--i)!important}
+.app .segs{display:grid;grid-auto-flow:column;gap:5px;flex:1;margin:0 14px 0 4px}
+.app .segs i{height:6px;border-radius:3px;background:var(--l);overflow:hidden;display:block}
+.app .segs b{display:block;height:100%;background:var(--r);border-radius:3px}
+.app .sets{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.app .set{border-radius:18px;padding:9px 12px 10px;background:var(--s)}
+.app .set b{display:block;font-size:27px;line-height:1.1;font-weight:780;font-stretch:108%;letter-spacing:-.02em}
+.app .set span{font-size:14px;color:var(--m)}
+.app .set.d{background:var(--r);color:var(--on)}
+.app .set.d span{color:inherit}
+.app .set.c{background:var(--b);box-shadow:inset 0 0 0 2.5px var(--i)}
+.app .set.pop{animation:pop .28s cubic-bezier(.2,1.5,.4,1)}
+.app .segs b{transition:width .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.88)}}
+.app .how{display:inline-flex;align-items:center;min-height:44px;font-weight:660!important;font-size:16px;color:var(--r)}
+.app .stage2{background:var(--s);border-radius:28px;padding:12px 14px 0;margin-top:14px}
+.app .cue{list-style:none;padding:0;margin:16px 0 0}
+.app .cue li{display:grid;grid-template-columns:26px minmax(0,1fr);padding:7px 0;line-height:1.4}
+.app .cue b{color:var(--r);font-weight:760}
+.app .rep{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;margin-top:auto}
+.app .st{width:76px;height:76px;border-radius:38px;background:var(--s)!important;display:grid;place-items:center}
+.app .big{text-align:center;font-size:124px;line-height:.86;font-weight:840;font-stretch:112%;letter-spacing:-.025em}
+.app .rest{height:54px;border-radius:27px;background:var(--vs);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 20px;color:var(--i);margin-bottom:10px}
+.app .rest i{position:absolute;inset:0;background:var(--v);opacity:.2;transform-origin:0 50%}
+.app .rest b,.app .rest span,.app .rest button{position:relative}
+.app .rest b{font-size:21px;font-weight:760}
+.app .rest button{min-height:44px;padding:0 12px;font-weight:660;font-size:16px}
+.app .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 0;justify-items:center;margin-top:6px}
+.app .cal small{font-size:13px;color:var(--m);line-height:26px}
+.app .day{width:100%;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.app .day b{width:38px;height:38px;border-radius:19px;display:grid;place-items:center;font-weight:620;font-size:17px}
+.app .day u{width:20px;height:4px;border-radius:2px;margin-top:6px;text-decoration:none}
+.app .day.r u{background:var(--v)}
+.app .lk2{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px 0 16px!important;margin-top:10px;border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--l);font-size:16px;text-align:left}
+.app .lk2 svg{width:20px;height:20px;margin-right:10px;color:var(--m)}
+.app .nt{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-radius:23px;background:var(--vs);padding:0 6px 0 16px;margin-bottom:8px;font-size:16px;font-weight:620}
+.app .nt button{min-height:44px;padding:0 12px;font-weight:720;color:var(--v)}
+.app .nt.bad{background:var(--r);color:var(--on)}
+.app .nt.bad button{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.app .es{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--l)}
+.app .es div{display:flex;gap:4px}
+.app .es button{width:44px;height:44px;border-radius:14px;background:var(--s);font-weight:720;font-size:17px}
+.app .es button[aria-pressed=true]{background:var(--i);color:var(--b)}
+.app .day.w b{background:var(--r);color:var(--on)}
+.app .day.f b{border-radius:9px;background:var(--v);color:var(--b)}
+.app .day.s b{box-shadow:0 0 0 2px var(--b),0 0 0 4px var(--i)}
+.app .day.t:not(.w):not(.f) b{color:var(--r);font-weight:800}
+.app .opt{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--l);gap:10px}
+.app .step{display:flex;align-items:center;gap:4px}
+.app .step b{width:58px;text-align:center;font-weight:700}
+.app .step button{flex:none;width:44px;height:44px;border-radius:22px;background:var(--s);display:grid;place-items:center}
+.app .sc{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.app .sc::-webkit-scrollbar{display:none}
+.app .sc>*{flex-shrink:0}
+.app .ft{flex:none;padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 4px))}
+.app .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* --h is the drawn height at 776 px tall. Narrow or short screens take up to 90 px off it. */
+.app .map{--spare:calc(100dvh - 742px - var(--top) - max(0px,env(safe-area-inset-bottom) - 20px));
+height:clamp(calc(var(--h) - 90px),min(calc(130vw - 489px + var(--h)),calc(var(--h) + var(--spare))),var(--h))}
+
+/* ---------- today ---------- */
+.app .hd .date{margin-top:3px}
+.app .hd+.map{margin:6px 0 10px}
+.app .line{text-align:center;font-size:16px;color:var(--m);margin-bottom:14px}
+.app .line b{color:var(--i);font-weight:680}
+.app .gap{height:20px}
+.app .hd+.nt{margin:6px 0 8px}
+.app .nt+.map{margin-bottom:10px}
+.app .nt button{flex:none}
+.app .nt.line2{padding:6px 16px;line-height:1.25}
+.app .protein{margin-top:4px}
+.app .box.protein .row{padding:0}
+.app .protein .row b{font-weight:680}
+.app .protein .row .grams{font-size:21px;font-weight:780}
+.app .protein .row .sub{min-width:0}
+.app .bar i{transition:width .32s cubic-bezier(.2,.8,.2,1)}
+.app .unadd{min-height:46px;font-weight:620;color:var(--m)}
+.app .unadd:disabled{opacity:.45;cursor:default}
+.app .lk2{margin-bottom:15px}
+.app .lk2 b{font-weight:680}
+
+/* ---------- done ---------- */
+.app .h.over{margin-top:8px;font-size:clamp(25px,9.2vw,34px)}
+.app .h.long{font-size:clamp(25px,8.4vw,34px)}
+.app .over+.map{margin:12px 0}
+.app .over+.map .mu{transition-delay:.25s}
+.app .box .row{padding:4px 0}
+.app .box .row>:last-child{flex:none}
+.app .row b{font-weight:720}
+.app .row .sub{display:inline-block;min-width:44px;text-align:right}
+.app .nudge{text-align:center;margin:14px 0 12px;font-size:17px}
+.app .nudge b{font-weight:700}
+
+/* ---------- fix a set ---------- */
+.app .when{margin:2px 0 8px;font-size:16px}
+.app .rep.small{grid-template-columns:60px minmax(0,1fr) 60px;margin:12px 0 16px;text-align:center}
+.app .rep.small+.kit{margin:0 0 14px}
+.app .rep.small .st{width:60px;height:60px;border-radius:30px}
+.app .rep.small .big{font-size:44px;line-height:46px;height:46px;font-weight:820;letter-spacing:-.03em}
+
+/* ---------- calendar ---------- */
+.app .arrows{display:flex;margin-right:-10px}.app .arrows .ic{margin:0}
+.app .ic:disabled{opacity:.35;cursor:default}
+.app .cal.six .day{height:48px}
+.app .box h2{font-size:20px;font-weight:760;letter-spacing:-.01em;line-height:1.35}
+.app .cal+.box{margin-top:16px}
+.app .box p{color:var(--m);margin:3px 0 12px}
+.app .run{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;min-height:46px}
+.app .run .pill{padding:0 18px}
+.app .run .step button{background:var(--b)}
+.app .run .step b{width:74px}
+.app .run .step .none{font-weight:500}
+.app .pill[data-a=delete]{background:var(--r)!important;color:var(--on)}
+@media (max-width:348px){.app .nt{font-size:15px}.app .nt button{padding:0 8px}.app .cal{margin-left:-14px;margin-right:-14px}.app .quiet{font-size:15px}.app .box .row{gap:6px;font-size:15px}.app .row .sub{min-width:42px}}
+@media (max-height:700px){.app .day{height:48px}}
+
+/* ---------- weigh-in ---------- */
+.app .rep.weight{margin:26px 0}
+.app .weight .big{font-size:min(var(--most,68px),calc((100vw - 200px)/var(--wide)));line-height:76px;height:76px;letter-spacing:-.035em;white-space:nowrap}
+.app .weight .stones{--most:42px}
+.app .weight small{font-size:.5em;letter-spacing:0;font-weight:700}
+.app .units{width:100%;max-width:232px;margin:0 auto}
+.app .advice{margin-top:28px;padding-top:16px}
+.app .advice h2{font-size:19px;font-weight:740}
+.app .advice p{margin:3px 0 0;min-height:44px}
+.app .chart{display:block;width:100%;margin-top:8px;overflow:visible}
+.app .chart path{fill:none;stroke:var(--v);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.app .chart circle{fill:var(--v)}
+.app .chart text{text-anchor:middle;font-size:14px;font-weight:650;fill:var(--i)}
+.app .chart .on{font-size:13px;font-weight:400;fill:var(--m)}
+
+/* ---------- settings ---------- */
+.app .opts{margin-top:12px}
+.app .your{margin:26px 0 10px;font-size:18px;font-weight:720}
+.app .chips{display:flex;flex-wrap:wrap;gap:8px}
+.app .chips span{background:var(--s);border-radius:20px;padding:9px 15px;font-weight:600}
+.app .backup{margin:22px 0 16px;padding:18px}
+.app .backup h2{font-size:18px;font-weight:720}
+.app .backup p{margin:4px 0 16px}
+.app .backup .fault{color:var(--r);font-weight:680;margin-bottom:0}
+.app .backup .quiet{margin-bottom:-10px}
+.app .pill[data-a=replace]{background:var(--r)!important;color:var(--on)}
+
+/* ---------- progress ---------- */
+.app .soon{margin:auto 0;text-align:center}
+.app .soon p{font-size:18px;color:var(--m);max-width:25ch;margin:14px auto 0}
+.app .six-of{font-size:76px;line-height:1;font-weight:840;font-stretch:112%;letter-spacing:-.05em}
+.app .quiet{width:100%;min-height:48px;font-weight:620;color:var(--m)}
+
+/* ---------- log ---------- */
+.app .lift{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:8px;min-height:128px}
+.app .lift .sub{margin-top:8px;font-size:16px}
+.app .lift .body{height:128px;gap:4px;flex:none}
+.app .kit{display:grid;grid-template-columns:.8fr .9fr 1.25fr .9fr;gap:6px;margin:auto 0 12px}
+.app .rest.calm{background:none}
+.app .rest.calm b{font-size:16px;font-weight:620;color:var(--m)}
+.app .rest.none{visibility:hidden}
+
+/* Short phones: reps, kit and the main button all stay in view. */
+@media (max-height:620px){
+.app .lift{margin-top:2px;min-height:112px}.app .lift .body{height:100px}.app .lift .h{font-size:25px}.app .lift .sub{margin-top:4px;font-size:15px}
+.app .sets{margin-top:6px}.app .set{padding:6px 12px 7px}.app .set b{font-size:24px}
+.app .big{font-size:88px}.app .rep{grid-template-columns:64px minmax(0,1fr) 64px}.app .rep .st{width:64px;height:64px;border-radius:32px}
+.app .kit{margin-bottom:6px}.app .rest{height:48px;margin-bottom:8px}
+.app .ft{padding-bottom:max(12px,calc(env(safe-area-inset-bottom) + 4px))}
+}
+
+/* ---------- how to do it ---------- */
+.app .hd.in{justify-content:flex-start}
+.app .needs{font-size:16px;margin-top:2px}
+.app .hd .h.name{font-size:28px}
+/* On short phones the drawing shrinks so the cues stay in view. */
+@media (max-height:700px){.app .hd .h.name{font-size:24px}.app .stage2>.mv{height:calc(100dvh - 441px)}}
+.app .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.app .fix{color:var(--m);padding:8px 0 0 26px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
